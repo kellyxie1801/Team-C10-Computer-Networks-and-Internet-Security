@@ -1,6 +1,5 @@
 try: 
     name = input().strip()
-    name = name.strip()
     if not name:
         print("Hello stranger!")
     else:
