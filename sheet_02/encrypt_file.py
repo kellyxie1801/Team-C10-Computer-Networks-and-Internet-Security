@@ -4,7 +4,7 @@ arguments = sys.argv
 
 if(len(arguments) != 4):
     print("Usage: encrypt_file.py <input filename> <output filename> <keyphrase>")
-    sys.exit()
+    sys.exit(1)
 
 original = sys.argv[1]
 copy = sys.argv[2]
@@ -15,7 +15,7 @@ try:
     c = open(copy, "wb")
 except:
     print("Error: Could not open file")
-    sys.exit()
+    sys.exit(1)
 
 original_bytes= f.read()
 
