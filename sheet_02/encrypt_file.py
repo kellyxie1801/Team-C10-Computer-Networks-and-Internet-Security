@@ -1,12 +1,21 @@
 import sys
 
 arguments = sys.argv
+
+if(len(arguments) != 4):
+    print("Usage: encrypt_file.py <input filename> <output filename> <keyphrase>")
+    sys.exit()
+
 original = sys.argv[1]
 copy = sys.argv[2]
 keyphrase = bytearray(sys.argv[3].encode("utf8"))
 
-f = open(original, "rb")
-c = open(copy, "wb")
+try:
+    f = open(original, "rb")
+    c = open(copy, "wb")
+except:
+    print("Error: Could not open file")
+    sys.exit()
 
 original_bytes= f.read()
 
