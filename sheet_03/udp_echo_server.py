@@ -6,10 +6,15 @@ my_socket = socket(AF_INET, SOCK_DGRAM)
 port = int(sys.argv[1])
 my_socket.bind(("127.0.0.1", port))
 
-data, address = my_socket.recvfrom(1472)
-print(data)
+while True:
 
-my_socket.sendto(data, (address))
+    data, address = my_socket.recvfrom(1472)
 
+    if not data:
+        break
+
+    print(data)
+
+    my_socket.sendto(data, (address))
 
 my_socket.close()
