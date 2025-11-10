@@ -16,6 +16,5 @@ while True:
         
     my_socket.sendto(data, (host, port))
     data, address = my_socket.recvfrom(1472)
-    print(data)
-
+    print(data.decode("utf8"))
 
