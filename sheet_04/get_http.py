@@ -10,7 +10,7 @@ port = o.port if o.port else 80
 
 request = build_get_request(url)
 
-socket =  socket(AF_INET, SOCK_DGRAM)
+socket =  socket(AF_INET, SOCK_STREAM)
 socket.connect((host, port))
 
 socket.sendall(request)
@@ -26,4 +26,4 @@ socket.close()
 
 response = b"".join(response_parts)
 
-print(response)
+print(response.decode("utf-8"))
