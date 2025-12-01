@@ -2,6 +2,7 @@ from udt_socket import *
 from is_corrupt import *
 from extract_data import *
 from zlib import *
+from struct import *
 
 def rdt_recv() -> bytes:
     
@@ -25,9 +26,8 @@ def rdt_recv() -> bytes:
             checksum = crc32(ack_type)
             ack = pack('!I4s', checksum, ack_type)
             udt_send(ack)
-            message.extend(packet)
-            tmp = expected_seq
-            expected_seq = (tmp + 1) % 2 
+            message.extend(data)
+            expected_seq = (expected_seq + 1) % 2 
         
     
-    return message
+    return bytes(message)
