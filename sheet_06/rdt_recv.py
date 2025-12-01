@@ -25,6 +25,7 @@ def rdt_recv() -> bytes:
             checksum = crc32(ack_type)
             nak = pack('!I4s', checksum, ack_type)
             udt_send(nak)
+            continue
         
         if(seq_num == expected_seq):
             ack_type = b'ACK!'
@@ -41,3 +42,7 @@ def rdt_recv() -> bytes:
         
     
     return bytes(message)
+
+start_sender(b"TheFiveBoxingWizardsJumpQuickly")
+received_data = rdt_recv()  # <-- this will now start receiving and ACKing packets
+print("Received:", received_data)
