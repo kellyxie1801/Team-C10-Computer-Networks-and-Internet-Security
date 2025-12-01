@@ -1,6 +1,7 @@
 from udt_socket import *
 from is_corrupt import *
 from extract_data import *
+from zlib import *
 
 def rdt_recv() -> bytes:
     
@@ -16,15 +17,15 @@ def rdt_recv() -> bytes:
 
         if(is_corrupt(packet) or seq_num != expected_seq):
             ack_type = b'\xbe\xbc\xb4\xde'
-            checksum = zlib.crc32(ack_type)
+            checksum = crc32(ack_type)
             nak = pack('!I4s', checksum, ack_type)
             udt_send(nak)
         else:
             ack_type = b'ACK!'
-            checksum = zlib.crc32(ack_type)
+            checksum = crc32(ack_type)
             ack = pack('!I4s', checksum, ack_type)
             udt_send(ack)
-            message.append(packet)
+            message.extend(packet)
             tmp = expected_seq
             expected_seq = (tmp + 1) % 2 
         
