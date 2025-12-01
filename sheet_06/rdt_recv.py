@@ -42,7 +42,3 @@ def rdt_recv() -> bytes:
         
     
     return bytes(message)
-
-start_sender(b"TheFiveBoxingWizardsJumpQuickly")
-received_data = rdt_recv()  # <-- this will now start receiving and ACKing packets
-print("Received:", received_data)
