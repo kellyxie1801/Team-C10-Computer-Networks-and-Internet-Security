@@ -1,7 +1,5 @@
-import math
-
 def prefix_matches(prefix: bytes, prefix_length: int, address: bytes) -> bool:
-    num = math.ceil(prefix_length / 8)
+    num = int((prefix_length + 7)/ 8)
     shift = prefix_length % 8
     nprefix = prefix[num] << shift
     p_bits = []
@@ -20,4 +18,3 @@ def prefix_matches(prefix: bytes, prefix_length: int, address: bytes) -> bool:
             return False
         
     return True
-
