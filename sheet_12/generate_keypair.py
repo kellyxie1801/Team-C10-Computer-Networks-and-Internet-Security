@@ -9,6 +9,5 @@ def generate_keypair(p: int, q: int) -> tuple[tuple[int, int],tuple[int, int]]:
         e = secrets.randbelow(n)
         if(e > 3 and are_relatively_prime(e,z)):
             break
-    k = randint(1,10)
-    d = (1/e) % z
+    d = pow(e, -1, z)
     return ((n,e),(n,d))
